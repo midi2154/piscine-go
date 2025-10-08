@@ -6,11 +6,11 @@ if [ -z "$HERO_ID" ]; then
 fi
 
 result=$(curl -s "https://acad.learn2earn.ng/assets/superhero/all.json" | \
-jq -r --arg id "$HERO_ID" '.[] | select(.id == ($id | tonumber)) | .connections.relatives')
+jq -r --arg id "$HERO_ID" '.[] | select(.id == ($id|tonumber)) | .connections.relatives')
 
 if [ -z "$result" ] || [ "$result" = "null" ]; then
   echo "no relatives found for HERO_ID=$HERO_ID"
   exit 1
 else
-  echo -n "$result"
+  echo -e "${result//\\n/$'\n'}"
 fi
