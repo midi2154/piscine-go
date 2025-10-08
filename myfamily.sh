@@ -1,10 +1,16 @@
 #!/bin/bash
 
 if [ -z "$HERO_ID" ]; then
-  echo "Error: HERO_ID environment variable is not set."
+  echo "Error: HERO_ID is not set"
   exit 1
 fi
 
-URL="https://acad.learn2earn.ng/assets/superhero/all.json"
+result=$(curl -s "https://acad.learn2earn.ng/assets/superhero/all.json" | \
+jq -r --arg id "$HERO_ID" '.[] | select(.id == ($id | tonumber)) | .connections.relatives')
 
-curl -s $URL | jq -r --arg id "$HERO_ID" '.[] | select(.id==($id|tonumber)) | .relatives' | sed 's/"//g'
+if [ -z "$result" ] || [ "$result" = "null" ]; then
+  echo "no relatives found for HERO_ID=$HERO_ID"
+  exit 1
+else
+  echo -n "$result"
+fi
