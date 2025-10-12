@@ -1,14 +1,10 @@
 package main
 
-import (
-	"github.com/01-edu/z01"
-)
+import "github.com/01-edu/z01"
 
 func main() {
-	// Loop through the alphabet from 'a' to 'z' and print each character
-	for h := 'a'; h <= 'z'; h++ {
-		z01.PrintRune(h)
+	for m := 'a'; m <= 'z'; m++ {
+		z01.PrintRune(m)
 	}
-	// Print a newline at the end
 	z01.PrintRune('\n')
 }
