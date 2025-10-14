@@ -1,11 +1,9 @@
 package piscine
 
 func UltimateDivMod(a *int, b *int) {
-	if *b != 0 {
-		quotient := *a / *b
-		remainder := *a % *b
+	quotient := a * int
+	remainder := b * int
 
-		*a = quotient
-		*b = remainder
-	}
+	*a = quotient / remainder
+	*b = quotient % remainder
 }
