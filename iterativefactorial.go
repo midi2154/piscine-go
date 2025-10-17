@@ -1,12 +1,13 @@
 package piscine
 
-func IterativePower(nb int, power int) int {
-	if power < 0 {
+func IterativeFactorial(nb int) int {
+	if nb < 0 || nb > 20 {
+		// Prevents overflow for int (64-bit safe)
 		return 0
 	}
 	result := 1
-	for i := 0; i < power; i++ {
-		result *= nb
+	for i := 2; i <= nb; i++ {
+		result *= i
 	}
 	return result
 }
