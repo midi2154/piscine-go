@@ -9,28 +9,26 @@ func isValidBase(base string) bool {
 		return false
 	}
 
-	for i := 0; i < len(base); i++ {
-		if base[i] == '+' || base[i] == '-' {
+	seen := make(map[rune]bool)
+	for _, ch := range base {
+		if ch == '+' || ch == '-' || seen[ch] {
 			return false
 		}
-		for j := i + 1; j < len(base); j++ {
-			if base[i] == base[j] {
-				return false
-			}
-		}
+		seen[ch] = true
 	}
 	return true
 }
 
 func PrintNbrBase(nbr int, base string) {
-	if nbr == -9223372036854775808 {
-		z01.PrintRune('-')
-		nbr = 9223372036854775807
-	}
-
 	if !isValidBase(base) {
 		z01.PrintRune('N')
 		z01.PrintRune('V')
+		return
+	}
+
+	if nbr == -9223372036854775808 {
+		z01.PrintRune('-')
+		PrintNbrBase(9223372036854775807, base)
 		return
 	}
 
@@ -47,11 +45,11 @@ func PrintNbrBase(nbr int, base string) {
 
 	var result []rune
 	for nbr > 0 {
-		result = append([]rune{rune(base[nbr%baseLen])}, result...)
+		result = append(result, rune(base[nbr%baseLen]))
 		nbr = nbr / baseLen
 	}
 
-	for _, char := range result {
-		z01.PrintRune(char)
+	for i := len(result) - 1; i >= 0; i-- {
+		z01.PrintRune(result[i])
 	}
 }
