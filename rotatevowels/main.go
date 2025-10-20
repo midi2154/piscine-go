@@ -38,9 +38,9 @@ func Index(s string, toFind string) int {
 }
 
 func main() {
-	if !(len(os.Args) >= 2) {
+	if len(os.Args) < 2 {
 		z01.PrintRune('\n')
-		os.Exit(0)
+		return
 	}
 	args := os.Args[1:]
 	var args_s []rune
@@ -64,7 +64,7 @@ func main() {
 			z01.PrintRune(c)
 		}
 		z01.PrintRune('\n')
-		os.Exit(0)
+		return
 	}
 	for i := 0; i < len(vowel_pos)/2; i++ {
 		args_s[vowel_pos[i]], args_s[vowel_pos_rev[i]] = args_s[vowel_pos_rev[i]], args_s[vowel_pos[i]]
