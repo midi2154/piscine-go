@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"os"
-	"sort"
 )
 
 func main() {
@@ -42,16 +41,24 @@ func main() {
 	}
 
 	if needOrder {
-		runes := []rune(mainStr)
-		sort.Slice(runes, func(i, j int) bool {
-			return runes[i] < runes[j]
-		})
-		mainStr = string(runes)
+		mainStr = sortString(mainStr)
 	}
 
 	if mainStr != "" {
 		fmt.Println(mainStr)
 	}
+}
+
+func sortString(s string) string {
+	runes := []rune(s)
+	for i := 0; i < len(runes)-1; i++ {
+		for j := i + 1; j < len(runes); j++ {
+			if runes[i] > runes[j] {
+				runes[i], runes[j] = runes[j], runes[i]
+			}
+		}
+	}
+	return string(runes)
 }
 
 func printHelp() {
