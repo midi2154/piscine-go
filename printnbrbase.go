@@ -8,6 +8,7 @@ func PrintNbrBase(nbr int, base string) {
 		z01.PrintRune('V')
 		return
 	}
+
 	if nbr < 0 {
 		z01.PrintRune('-')
 		printNbrBaseRecursive(uint(-nbr), base)
