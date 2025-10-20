@@ -23,7 +23,6 @@ func isValidBase(base string) bool {
 }
 
 func PrintNbrBase(nbr int, base string) {
-
 	if !isValidBase(base) {
 		z01.PrintRune('N')
 		z01.PrintRune('V')
