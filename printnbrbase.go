@@ -1,23 +1,6 @@
 package piscine
 
-import (
-	"github.com/01-edu/z01"
-)
-
-func isValidBase(base string) bool {
-	if len(base) < 2 {
-		return false
-	}
-
-	seen := make(map[rune]bool)
-	for _, ch := range base {
-		if ch == '+' || ch == '-' || seen[ch] {
-			return false
-		}
-		seen[ch] = true
-	}
-	return true
-}
+import "github.com/01-edu/z01"
 
 func PrintNbrBase(nbr int, base string) {
 	if !isValidBase(base) {
@@ -26,30 +9,49 @@ func PrintNbrBase(nbr int, base string) {
 		return
 	}
 
-	if nbr == -9223372036854775808 {
-		z01.PrintRune('-')
-		PrintNbrBase(9223372036854775807, base)
-		return
-	}
-
-	if nbr < 0 {
-		z01.PrintRune('-')
-		nbr = -nbr
-	}
-
-	baseLen := len(base)
 	if nbr == 0 {
 		z01.PrintRune(rune(base[0]))
 		return
 	}
 
-	var result []rune
+	if nbr < 0 {
+		z01.PrintRune('-')
+		if nbr == -9223372036854775808 {
+			PrintNbrBase(-(nbr / len(base)), base)
+			z01.PrintRune(rune(base[-(nbr % len(base))]))
+			return
+		}
+		nbr = -nbr
+	}
+
+	baseLen := len(base)
+	digits := []int{}
+
 	for nbr > 0 {
-		result = append(result, rune(base[nbr%baseLen]))
+		remainder := nbr % baseLen
+		digits = append([]int{remainder}, digits...)
 		nbr = nbr / baseLen
 	}
 
-	for i := len(result) - 1; i >= 0; i-- {
-		z01.PrintRune(result[i])
+	for _, digit := range digits {
+		z01.PrintRune(rune(base[digit]))
 	}
+}
+
+func isValidBase(base string) bool {
+	if len(base) < 2 {
+		return false
+	}
+
+	seen := make(map[rune]bool)
+	for _, char := range base {
+		if char == '+' || char == '-' {
+			return false
+		}
+		if seen[char] {
+			return false
+		}
+		seen[char] = true
+	}
+	return true
 }
