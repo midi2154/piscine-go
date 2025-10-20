@@ -23,6 +23,11 @@ func isValidBase(base string) bool {
 }
 
 func PrintNbrBase(nbr int, base string) {
+	if nbr == -9223372036854775808 {
+		z01.PrintRune('-')
+		nbr = 9223372036854775807
+	}
+
 	if !isValidBase(base) {
 		z01.PrintRune('N')
 		z01.PrintRune('V')
