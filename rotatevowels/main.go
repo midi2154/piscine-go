@@ -15,28 +15,6 @@ func Contains(str string, ch rune) bool {
 	return false
 }
 
-func Index(s string, toFind string) int {
-	if len(toFind) == 0 {
-		return 0
-	}
-	if len(s) == 0 {
-		return -1
-	}
-	for i := 0; i < len(s); i++ {
-		if s[i] == toFind[0] {
-			if len(toFind) == 1 {
-				return i
-			}
-			if len(s[i:]) >= len(toFind) {
-				if s[i:i+len(toFind)] == toFind {
-					return i
-				}
-			}
-		}
-	}
-	return -1
-}
-
 func main() {
 	if len(os.Args) < 2 {
 		z01.PrintRune('\n')
@@ -44,11 +22,13 @@ func main() {
 	}
 	args := os.Args[1:]
 	var args_s []rune
-	for _, arg := range args {
+	for i, arg := range args {
 		for _, c := range arg {
 			args_s = append(args_s, c)
 		}
-		args_s = append(args_s, ' ')
+		if i < len(args)-1 {
+			args_s = append(args_s, ' ')
+		}
 	}
 	var vowel_pos_rev string
 	var vowel_pos string
