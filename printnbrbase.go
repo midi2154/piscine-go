@@ -38,7 +38,7 @@ func PrintNbrBase(nbr int, base string) {
 	}
 }
 
-func isValidBase(base string) bool {
+func isValidBase1(base string) bool {
 	if len(base) < 2 {
 		return false
 	}
