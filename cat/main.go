@@ -25,15 +25,16 @@ func main() {
 		if err != nil {
 			printError("ERROR: open " + filename + ": no such file or directory")
 			hasError = true
-			continue
+			break
 		}
 
 		_, err = io.Copy(os.Stdout, file)
+		file.Close()
 		if err != nil {
 			printError("ERROR: " + err.Error())
 			hasError = true
+			break
 		}
-		file.Close()
 	}
 
 	if hasError {
