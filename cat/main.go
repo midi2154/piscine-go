@@ -14,30 +14,30 @@ func main() {
 		_, err := io.Copy(os.Stdout, os.Stdin)
 		if err != nil {
 			printError("ERROR: " + err.Error())
-			os.Exit(1)
+			return
 		}
 		return
 	}
 
-	exitStatus := 0
+	hasError := false
 	for _, filename := range args {
 		file, err := os.Open(filename)
 		if err != nil {
 			printError("ERROR: open " + filename + ": no such file or directory")
-			exitStatus = 1
+			hasError = true
 			continue
 		}
 
 		_, err = io.Copy(os.Stdout, file)
 		if err != nil {
 			printError("ERROR: " + err.Error())
-			exitStatus = 1
+			hasError = true
 		}
 		file.Close()
 	}
 
-	if exitStatus != 0 {
-		os.Exit(exitStatus)
+	if hasError {
+		os.Exit(1)
 	}
 }
 
