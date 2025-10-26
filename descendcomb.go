@@ -15,7 +15,7 @@ func DescendComb() {
 					z01.PrintRune(' ')
 					z01.PrintRune(u)
 					z01.PrintRune(s)
-					if b != '0' || m != '1' || u != '0' || s != '0' {
+					if c != '0' || m != '1' || u != '0' || s != '0' {
 						z01.PrintRune(',')
 						z01.PrintRune(' ')
 					}
