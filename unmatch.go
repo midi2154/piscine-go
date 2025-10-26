@@ -1,14 +1,14 @@
 package piscine
 
-func Unmatch(b []int) int {
+func Unmatch(m []int) int {
 	counts := make(map[int]int)
 
-	for _, num := range b {
+	for _, num := range m {
 		counts[num]++
 	}
 
-	for num, count := range counts {
-		if count%2 != 0 {
+	for _, num := range m {
+		if counts[num]%2 != 0 {
 			return num
 		}
 	}
