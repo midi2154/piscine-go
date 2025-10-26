@@ -1,3 +1,5 @@
+package piscine
+
 func Rot14(s string) string {
 	result := []rune(s)
 	for m, c := range result {
